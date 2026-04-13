@@ -1,0 +1,787 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>졸리비 목장 필리핀 단기선교</title>
+  <meta name="robots" content="noindex, nofollow, noarchive, nosnippet">
+  <style>
+    :root {
+      --bg: #08111f;
+      --bg-soft: rgba(255,255,255,0.08);
+      --card: rgba(8, 17, 31, 0.58);
+      --line: rgba(255,255,255,0.14);
+      --text: #f8fafc;
+      --muted: #cbd5e1;
+      --accent: #22c55e;
+      --accent-2: #38bdf8;
+      --accent-3: #f59e0b;
+      --shadow: 0 20px 50px rgba(0,0,0,0.28);
+      --radius: 24px;
+      --max: 1120px;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      font-family: "Pretendard", "Noto Sans KR", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      color: var(--text);
+      background:
+        radial-gradient(circle at 15% 20%, rgba(56, 189, 248, 0.28), transparent 30%),
+        radial-gradient(circle at 85% 15%, rgba(34, 197, 94, 0.24), transparent 28%),
+        radial-gradient(circle at 50% 90%, rgba(245, 158, 11, 0.16), transparent 24%),
+        linear-gradient(160deg, #06101d 0%, #0b1730 45%, #111827 100%);
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      background-image:
+        linear-gradient(rgba(255,255,255,0.035) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255,255,255,0.035) 1px, transparent 1px);
+      background-size: 34px 34px;
+      mask-image: linear-gradient(to bottom, rgba(0,0,0,.55), transparent 95%);
+      opacity: .45;
+    }
+
+    .wrap {
+      width: min(calc(100% - 32px), var(--max));
+      margin: 0 auto;
+      position: relative;
+      z-index: 1;
+    }
+
+    .nav {
+      position: sticky;
+      top: 14px;
+      z-index: 10;
+      margin: 18px auto 0;
+      backdrop-filter: blur(16px);
+      background: rgba(9, 15, 28, 0.5);
+      border: 1px solid rgba(255,255,255,0.1);
+      border-radius: 999px;
+      box-shadow: var(--shadow);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 12px 18px;
+    }
+
+    .brand {
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .brand-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--accent), var(--accent-2));
+      box-shadow: 0 0 22px rgba(56, 189, 248, 0.8);
+    }
+
+    .nav-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .nav-links a,
+    .btn {
+      text-decoration: none;
+      color: var(--text);
+      border: 1px solid rgba(255,255,255,0.12);
+      background: rgba(255,255,255,0.06);
+      padding: 10px 14px;
+      border-radius: 999px;
+      transition: transform .25s ease, background .25s ease, border-color .25s ease;
+      font-size: 14px;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .nav-links a:hover,
+    .btn:hover {
+      transform: translateY(-2px);
+      background: rgba(255,255,255,0.12);
+      border-color: rgba(255,255,255,0.22);
+    }
+
+    .hero {
+      padding: 78px 0 40px;
+      display: grid;
+      grid-template-columns: 1.1fr .9fr;
+      gap: 28px;
+      align-items: center;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      border: 1px solid rgba(255,255,255,0.14);
+      padding: 10px 14px;
+      border-radius: 999px;
+      background: rgba(255,255,255,0.05);
+      font-size: 14px;
+      color: #e2e8f0;
+      margin-bottom: 18px;
+      backdrop-filter: blur(8px);
+    }
+
+    h1 {
+      margin: 0;
+      font-size: clamp(2.2rem, 5vw, 4.5rem);
+      line-height: 1.05;
+      letter-spacing: -0.04em;
+    }
+
+    .grad {
+      background: linear-gradient(135deg, #ffffff 0%, #bae6fd 30%, #86efac 62%, #fde68a 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+
+    .hero p {
+      margin: 22px 0 0;
+      color: var(--muted);
+      font-size: 1.08rem;
+      line-height: 1.8;
+    }
+
+    .hero-actions {
+      margin-top: 28px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, rgba(34,197,94,0.24), rgba(56,189,248,0.26));
+      border-color: rgba(255,255,255,0.18);
+    }
+
+    .hero-card {
+      position: relative;
+      border-radius: calc(var(--radius) + 8px);
+      overflow: hidden;
+      background: rgba(255,255,255,0.06);
+      border: 1px solid rgba(255,255,255,0.12);
+      box-shadow: var(--shadow);
+      min-height: 520px;
+      transform: perspective(1200px) rotateY(-8deg) rotateX(3deg);
+      transition: transform .35s ease;
+    }
+
+    .hero-card:hover {
+      transform: perspective(1200px) rotateY(-3deg) rotateX(1deg) translateY(-4px);
+    }
+
+    .hero-card img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      filter: saturate(1.06) contrast(1.02);
+    }
+
+    .hero-badge {
+      position: absolute;
+      left: 18px;
+      right: 18px;
+      bottom: 18px;
+      padding: 18px;
+      border-radius: 20px;
+      background: rgba(6, 12, 24, 0.62);
+      backdrop-filter: blur(14px);
+      border: 1px solid rgba(255,255,255,0.12);
+    }
+
+    .hero-badge strong {
+      display: block;
+      font-size: 1.05rem;
+      margin-bottom: 6px;
+    }
+
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 16px;
+      margin: 8px 0 54px;
+    }
+
+    .stat,
+    .card {
+      border-radius: var(--radius);
+      border: 1px solid var(--line);
+      background: var(--card);
+      backdrop-filter: blur(14px);
+      box-shadow: var(--shadow);
+    }
+
+    .stat {
+      padding: 24px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .stat::after {
+      content: "";
+      position: absolute;
+      inset: auto -20% -50% auto;
+      width: 110px;
+      height: 110px;
+      background: radial-gradient(circle, rgba(255,255,255,0.15), transparent 70%);
+    }
+
+    .stat .num {
+      font-size: 1.8rem;
+      font-weight: 800;
+      margin-bottom: 8px;
+    }
+
+    .stat .label {
+      color: var(--muted);
+      line-height: 1.6;
+      font-size: 0.95rem;
+    }
+
+    section {
+      padding: 18px 0 26px;
+    }
+
+    .section-head {
+      display: flex;
+      align-items: end;
+      justify-content: space-between;
+      gap: 16px;
+      margin-bottom: 18px;
+    }
+
+    .section-head h2 {
+      margin: 0;
+      font-size: clamp(1.5rem, 3vw, 2.3rem);
+      letter-spacing: -0.03em;
+    }
+
+    .section-head p {
+      margin: 0;
+      color: var(--muted);
+      max-width: 640px;
+      line-height: 1.7;
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 18px;
+    }
+
+    .card {
+      padding: 26px;
+    }
+
+    .card h3 {
+      margin: 0 0 14px;
+      font-size: 1.2rem;
+    }
+
+    .card p,
+    .card li {
+      color: var(--muted);
+      line-height: 1.8;
+    }
+
+    .timeline {
+      position: relative;
+      margin: 0;
+      padding: 10px 0 0 0;
+      list-style: none;
+    }
+
+    .timeline li {
+      position: relative;
+      padding: 0 0 22px 24px;
+      border-left: 1px dashed rgba(255,255,255,0.18);
+      margin-left: 7px;
+    }
+
+    .timeline li:last-child { border-left-color: transparent; }
+
+    .timeline li::before {
+      content: "";
+      position: absolute;
+      left: -8px;
+      top: 4px;
+      width: 14px;
+      height: 14px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--accent-2), var(--accent));
+      box-shadow: 0 0 0 6px rgba(56,189,248,0.08);
+    }
+
+    .day {
+      display: inline-block;
+      font-size: 0.86rem;
+      color: #dbeafe;
+      margin-bottom: 6px;
+      padding: 5px 10px;
+      border-radius: 999px;
+      background: rgba(56,189,248,0.12);
+      border: 1px solid rgba(125,211,252,0.18);
+    }
+
+    .emphasis {
+      font-weight: 700;
+      color: #f8fafc;
+    }
+
+    .prayer-list {
+      display: grid;
+      gap: 14px;
+      padding: 0;
+      list-style: none;
+      margin: 0;
+    }
+
+    .prayer-item {
+      padding: 18px;
+      border-radius: 20px;
+      background: rgba(255,255,255,0.05);
+      border: 1px solid rgba(255,255,255,0.1);
+      display: flex;
+      gap: 14px;
+      align-items: start;
+    }
+
+    .prayer-icon {
+      flex: 0 0 42px;
+      width: 42px;
+      height: 42px;
+      display: grid;
+      place-items: center;
+      border-radius: 14px;
+      background: linear-gradient(135deg, rgba(34,197,94,0.25), rgba(56,189,248,0.2));
+      font-size: 1.2rem;
+    }
+
+    .support {
+      display: grid;
+      grid-template-columns: 1.2fr .8fr;
+      gap: 18px;
+    }
+
+    .support-box {
+      padding: 24px;
+      border-radius: 24px;
+      background: linear-gradient(135deg, rgba(34,197,94,0.12), rgba(56,189,248,0.08));
+      border: 1px solid rgba(255,255,255,0.12);
+      margin-top: 18px;
+    }
+
+    .support-label {
+      font-size: 0.9rem;
+      color: #cbd5e1;
+      margin-bottom: 8px;
+    }
+
+    .support-value {
+      font-size: clamp(1.25rem, 3vw, 2rem);
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      word-break: break-all;
+    }
+
+    .mini {
+      font-size: 0.95rem;
+      color: var(--muted);
+      margin-top: 12px;
+      line-height: 1.7;
+    }
+
+    .contact-list {
+      display: grid;
+      gap: 12px;
+      margin-top: 12px;
+    }
+
+    .contact-item {
+      padding: 16px 18px;
+      border-radius: 18px;
+      background: rgba(255,255,255,0.05);
+      border: 1px solid rgba(255,255,255,0.1);
+    }
+
+    .contact-item strong {
+      display: block;
+      margin-bottom: 6px;
+    }
+
+    .contact-item a {
+      color: #dbeafe;
+      text-decoration: none;
+    }
+
+    .contact-item a:hover { text-decoration: underline; }
+
+    .footer {
+      padding: 42px 0 56px;
+      color: #cbd5e1;
+      text-align: center;
+      line-height: 1.8;
+    }
+
+    .reveal {
+      opacity: 0;
+      transform: translateY(24px);
+      transition: opacity .8s ease, transform .8s ease;
+    }
+
+    .reveal.show {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .glow {
+      position: absolute;
+      width: 260px;
+      height: 260px;
+      border-radius: 999px;
+      filter: blur(70px);
+      opacity: 0.18;
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    .glow.one { top: 150px; left: -80px; background: #38bdf8; }
+    .glow.two { top: 620px; right: -80px; background: #22c55e; }
+
+    @media (max-width: 960px) {
+      .hero,
+      .support,
+      .grid-2 {
+        grid-template-columns: 1fr;
+      }
+
+      .stats {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .hero-card {
+        min-height: 420px;
+        transform: none;
+      }
+
+      .nav {
+        border-radius: 24px;
+      }
+    }
+
+    @media (max-width: 640px) {
+      .stats {
+        grid-template-columns: 1fr;
+      }
+
+      .nav {
+        align-items: start;
+        flex-direction: column;
+      }
+
+      .card,
+      .stat,
+      .support-box {
+        padding: 20px;
+      }
+
+      .hero {
+        padding-top: 44px;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      .reveal,
+      .hero-card,
+      .nav-links a,
+      .btn {
+        transition: none;
+        transform: none !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="glow one"></div>
+  <div class="glow two"></div>
+
+  <div class="wrap">
+    <nav class="nav reveal">
+      <div class="brand"><span class="brand-dot"></span>필리핀 단기선교</div>
+      <div class="nav-links">
+        <a href="#about">소개</a>
+        <a href="#schedule">일정</a>
+        <a href="#prayer">기도제목</a>
+        <a href="#support">후원·연락</a>
+      </div>
+    </nav>
+
+    <header class="hero">
+      <div class="reveal">
+        <div class="eyebrow">🇵🇭 2026 졸리비 목장 단기선교 일정 공유</div>
+        <h1>
+          <span class="grad">필리핀 단기선교</span>
+        </h1>
+        <p>
+          안녕하세요 😊<br />
+          졸리비 목장의 정상덕입니다.<br /><br />
+          <span class="emphasis">4/18 ~ 4/23</span> 목장에서 후원하는
+          <span class="emphasis">필리핀 마닐라</span>
+          <span class="emphasis">(이*한 &amp; 이*정 선교사님)</span> 선교지로 단기선교를 다녀옵니다.
+          이번 시간 동안 현지 대학생들과 식사로 교제하고, 삶의 간증을 나누며,
+          하나님의 살아계심이 자연스럽게 전해지도록 함께 기도 부탁드립니다.
+        </p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="#prayer">기도제목 보기</a>
+          <a class="btn" href="#support">후원 및 연락처</a>
+        </div>
+      </div>
+
+      <div class="hero-card reveal">
+        <img src="https://images.unsplash.com/photo-1528127269322-539801943592?auto=format&fit=crop&w=1400&q=80" alt="필리핀 선교를 상징하는 대표 이미지" />
+        <div class="hero-badge">
+          <strong>24년 1월 이후, 2번째 방문</strong>
+          <div>대학생들과의 식사 교제 · K컬쳐 푸드 · 간증 나눔</div>
+        </div>
+      </div>
+    </header>
+
+    <section>
+      <div class="stats">
+        <div class="stat reveal">
+          <div class="num">6일</div>
+          <div class="label">이번 선교는 4/18(토)부터 4/23(목)까지 진행됩니다.</div>
+        </div>
+        <div class="stat reveal">
+          <div class="num">마닐라</div>
+          <div class="label">필리핀 선교사님과 마닐라 지역에서 함께 합니다. </br> (이*한 & 이*정 선교사님)</div>
+        </div>
+        <div class="stat reveal">
+          <div class="num">식사 교제</div>
+          <div class="label">대학생들을 초대해 K컬쳐 푸드와 함께 교제의 시간을 가질 예정입니다.</div>
+        </div>
+        <div class="stat reveal">
+          <div class="num">간증 나눔</div>
+          <div class="label">각자 삶에서 경험한 하나님을 나누고, 소감을 나누는 시간을 가질 예정입니다.</div>
+        </div>
+      </div>
+    </section>
+
+    <section id="about">
+      <div class="section-head reveal">
+        <div>
+          <h2>이번 단기선교 소개</h2>
+        </div>
+        <!-- <p>
+          현지 대학생들과의 관계 형성을 통해 복음이 자연스럽게 전해지도록 돕는 사역입니다.
+          큰 행사보다 한 사람 한 사람을 깊이 만나는 데 초점을 두고 있습니다.
+        </p> -->
+      </div>
+
+      <div class="grid-2">
+        <article class="card reveal">
+          <h3>사역 내용</h3>
+          <p>
+            필리핀 마닐라에서 사역하시는 이*한 선교사님과 함께,
+            현지 대학생들을 집으로 초청하여 식사를 나누고 삶의 이야기를 듣는 시간을 가집니다.
+            그 안에서 자연스럽게 간증을 나누며, 하나님이 지금도 살아서 역사하신다는 사실이 학생들의 마음에 전해지기를 기대합니다.
+          </p>
+        </article>
+        <article class="card reveal">
+          <h3>함께 기도해주세요</h3>
+          <p>
+            만남마다 마음의 문이 열리고, <b>짧은 대화와 식사의 시간이 단순한 방문이 아니라
+            복음의 통로가 되도록</b> 기도 부탁드립니다. 모든 이동과 일정, 건강과 안전도 함께 지켜주시도록 기도해주세요.
+          </p>
+        </article>
+      </div>
+    </section>
+
+    <section id="schedule">
+      <div class="section-head reveal">
+        <div>
+          <h2>단기선교 일정</h2>
+        </div>
+        <!-- <p>
+          아래 일정은 공유용 예시입니다. 실제 항공편이나 세부 프로그램에 맞게 자유롭게 수정해 사용하시면 됩니다.
+        </p> -->
+      </div>
+
+      <article class="card reveal">
+        <ol class="timeline">
+          <li>
+            <span class="day">DAY 1 · 4/18</span>
+            <div class="emphasis">출국 및 현지 도착</div>
+            <p>선교사님과 합류하고 현지 일정을 나누며 선교를 시작합니다.</p>
+          </li>
+          <li>
+            <span class="day">DAY 2 · 4/19</span>
+            <div class="emphasis">현지 예배 & K-푸드 식사 준비</div>
+            <p>현지 예배와 식사를 준비하고, 학생 초청 및 교제 준비를 진행합니다.</p>
+          </li>
+          <li>
+            <span class="day">DAY 3 · 4/20</span>
+            <div class="emphasis">대학생 초청 식사 교제 & 간증 나눔 (Group 1)</div>
+            <p>학생들과 함께 식사하며 관계를 형성하고 마음을 여는 시간을 가집니다.</p>
+          </li>
+          <li>
+            <span class="day">DAY 4 · 4/21</span>
+            <div class="emphasis">대학생 초청 식사 교제 & 간증 나눔 (Group 2)</div>
+            <p>각자 삶 속에서 경험한 하나님을 나누고, 학생들과 진솔한 대화를 이어갑니다.</p>
+          </li>
+          <li>
+            <span class="day">DAY 5 · 4/22</span>
+            <div class="emphasis">대학생 초청 식사 교제 & 간증 나눔 (Group 3) & 목장 모임</div>
+            <p>학생들의 간증 소감을 나누고, 저녁에는 선교사님 가정 및 아이들과 목장 모임 시간을 가집니다.</p>
+          </li>
+          <li>
+            <span class="day">DAY 6 · 4/23</span>
+            <div class="emphasis">사역 마무리 및 귀국</div>
+            <p>감사로 일정을 마무리하고, 선교사님 가정과 리트릿 시간을 가집니다.</p>
+          </li>
+        </ol>
+      </article>
+    </section>
+
+    <section id="prayer">
+      <div class="section-head reveal">
+        <div>
+          <h2>기도제목</h2>
+        </div>
+        <!-- <p>
+          페이지를 보시는 분들이 바로 기도할 수 있도록 핵심 내용을 짧고 선명하게 정리했습니다.
+        </p> -->
+      </div>
+
+      <div class="card reveal">
+        <ul class="prayer-list">
+          <li class="prayer-item">
+            <div class="prayer-icon">🙏</div>
+            <div>
+              <div class="emphasis">하나님의 살아계심이 학생들에게 전해지도록</div>
+              <div>단순한 만남이 아니라, 학생들의 마음속에 믿음의 씨앗이 심어지도록 기도해주세요.</div>
+            </div>
+          </li>
+          <li class="prayer-item">
+            <div class="prayer-icon">🍽️</div>
+            <div>
+              <div class="emphasis">식사 교제가 따뜻한 관계의 시작이 되도록</div>
+              <div>처음 만나는 학생들도 편안하게 마음을 열고, 깊은 대화로 이어지도록 기도해주세요.</div>
+            </div>
+          </li>
+          <li class="prayer-item">
+            <div class="prayer-icon">🕊️</div>
+            <div>
+              <div class="emphasis">간증 가운데 성령님의 인도하심이 있도록</div>
+              <div>준비된 말보다 필요한 말이 전해지고, 듣는 이들의 마음에 정확히 닿도록 기도해주세요.</div>
+            </div>
+          </li>
+          <li class="prayer-item">
+            <div class="prayer-icon">🛫</div>
+            <div>
+              <div class="emphasis">이동, 건강, 안전을 지켜주시도록</div>
+              <div>모든 일정 가운데 피로와 사고 없이 평안하게 사역을 감당하도록 기도해주세요.</div>
+            </div>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <section id="support">
+      <div class="section-head reveal">
+        <div>
+          <h2>후원 및 연락</h2>
+        </div>
+        <!-- <p>
+          아래 정보는 실제 정보로 바꿔 사용해주세요. GitHub Pages에 공개되므로,
+          공개 가능한 연락처와 계좌 정보만 넣는 것을 권장합니다.
+        </p> -->
+      </div>
+
+      <div class="support">
+        <article class="card reveal">
+          <h3>후원 계좌</h3>
+          <p>
+            선교를 위해 함께 마음 모아주시는 모든 분들께 감사드립니다.
+            후원해주신 귀한 마음은 현지 사역과 필요한 경비에 소중히 사용하겠습니다.
+          </p>
+
+          <div class="support-box">
+            <div class="support-label">후원 계좌</div>
+            <script>
+              function copyAccount() {
+                const text = document.getElementById('accountNumber').innerText;
+                navigator.clipboard.writeText(text).then(() => {
+                  const msg = document.getElementById('copyMsg');
+                  msg.innerText = '✅ 계좌번호가 복사되었습니다!';
+                });
+              }
+            </script>
+            <div class="support-value">카카오뱅크 <span id="accountNumber">3333-28-0715936</span><br/>(김*현)</div>
+            <br/>
+            <button class="btn" onclick="copyAccount()">📋 계좌번호 복사</button>
+            <div class="mini" id="copyMsg"></div>
+            <!-- <div class="mini">실제 업로드 전 반드시 본인 계좌번호로 수정해주세요.</div> -->
+          </div>
+        </article>
+
+        <article class="card reveal">
+          <h3>연락처</h3>
+          <p>기도나 문의, 후원 관련 연락이 필요하시면 카카오톡으로 편하게 연락해주세요.</p>
+          <!-- <div class="contact-list">
+            <div class="contact-item">
+              <strong>전화</strong>
+              <a href="tel:01050422174">010-5042-2174</a>
+            </div>
+            <div class="contact-item">
+              <strong>이메일</strong>
+              <a href="mailto:example@email.com">sddev1002@gmail.com</a>
+            </div>
+            <div class="contact-item">
+              <strong>카카오톡 / 기타</strong>
+              <span>@yourid 또는 편한 연락 수단을 입력하세요</span>
+            </div>
+          </div> -->
+        </article>
+      </div>
+    </section>
+
+    <footer class="footer reveal">
+      함께 기도해주시고 마음 모아주셔서 감사합니다.<br />
+      이번 단기선교의 모든 만남 가운데 하나님의 은혜가 함께하길 소망합니다.
+    </footer>
+  </div>
+
+  <script>
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('show');
+        }
+      });
+    }, { threshold: 0.14 });
+
+    document.querySelectorAll('.reveal').forEach((el) => observer.observe(el));
+  </script>
+</body>
+</html>
